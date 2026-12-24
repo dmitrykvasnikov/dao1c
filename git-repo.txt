@@ -1,0 +1,8 @@
+https://github.com/vladimir-kharin/1c-batch
+https://github.com/vladimir-kharin/1c_formatter
+https://github.com/vladimir-kharin/1c_mcp
+https://github.com/ROCTUP/1c-mcp-toolkit
+https://github.com/anoviul/-anoviul-onecdatalinkru
+https://github.com/Regsorm/bsl-context
+https://github.com/Nikolay-Shirokov/cc-1c-skills
+https://github.com/Regsorm/code-index-mcp
