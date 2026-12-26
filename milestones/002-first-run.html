@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dao1c · 002 · Первая база и две выгрузки</title>
+<style>
+:root{--ink:#172e35;--accent:#086957;--line:#c8d6d2;--paper:#fbfaf5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#12333a;color:white}header>div,main,footer{max-width:970px;margin:auto;padding:3rem 6%}header>div{padding-block:4rem}main{padding-block:0}header p{max-width:64ch;color:#ddede7;font-size:1.15rem}
+small,.tag{font:700 .82rem/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}header small{color:#f5c379}
+h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(2.4rem,6vw,4.6rem);margin:.4em 0}h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:.3em 0 .7em}h3{font-size:1.2rem;line-height:1.3;margin:1.6em 0 .4em}p{margin:.65em 0 1em}a{color:var(--accent);text-underline-offset:.2em}a:hover{color:#9a4612}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:1.3rem 0;font-size:.92rem;font-weight:600}
+section,footer{border-top:1px solid var(--line);padding-block:2.6rem}aside,blockquote{margin:1.5rem 0;padding:1.2rem 1.4rem;background:#e4f1eb;border-left:4px solid var(--accent)}blockquote{font:1.45rem/1.45 Georgia,serif}aside.warn{background:#fff0d6;border-color:#c46c21}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem;margin:1.6rem 0}.grid div{border-top:2px solid var(--accent);padding-top:.6em}.grid b{display:block;color:var(--accent);font-size:1.35rem}li{margin-bottom:.75rem}ol,ul{padding-left:1.4em}li::marker{font-weight:bold;color:var(--accent)}code{font-size:.94em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.65rem;border-bottom:1px solid var(--line)}thead{background:#e4f1eb}caption{text-align:left;font-weight:bold;margin:1em 0 .5em}footer,.note{font-size:.92rem;color:#425b5f}
+@media(max-width:550px){table{font-size:.84rem}th,td{padding:.45rem .25rem}header>div,section{padding-block:2rem}}
+@page{size:A4;margin:18mm}@media print{body{font-size:10.5pt}header,body,aside,aside.warn,blockquote{background:white}header,header p,header small{color:black}header>div,main,footer,section{padding:10pt 0}nav{display:none}h1{font-size:30pt}h2{font-size:21pt}h2,h3,.tag{break-after:avoid}aside,li,blockquote,table,.grid{break-inside:avoid}p{orphans:3;widows:3}}
+</style>
+</head>
+<body id="top">
+<header><div>
+<small>dao1c &nbsp; / &nbsp; Milestone 002 &nbsp; / &nbsp; 26.12.2026</small>
+<h1>Первая база и две выгрузки</h1>
+<p>Как узнать, что 1С действительно выполнила команду? Отменённый запуск вернул код 0. Успешная выгрузка не оставила ни слова в журнале. А два снимка одной пустой базы различаются девятью идентификаторами.</p>
+</div></header>
+<main>
+<nav aria-label="Разделы"><a href="#goal">01 Задача</a><a href="#route">02 Выбор пути</a><a href="#lab">03 Запуск</a><a href="#xml">04 Два снимка</a><a href="#next">05 Первый CLI</a></nav>
+<section id="goal">
+<div class="tag">01 / Что изменилось</div>
+<h2>Теперь у нас есть собственный образец</h2>
+<p>В <a href="001-before-r10.html">выпуске 001</a> мы дошли до плана лаборатории. Теперь на Arch Linux создали отдельную файловую базу A, открыли её в обоих режимах, проверили конфигурацию и дважды получили XML. Для этого хватило штатной 1С. Команды запускал агент через Python, а не будущий dao1c. Самого CLI ещё нет.</p>
+<div class="grid"><div><b>1 база</b>Пустая, без складских объектов и рабочих данных.</div><div><b>3 операции</b>Проверка и два экспорта не потребовали ответов человека.</div><div><b>6 файлов XML</b>По три в каждом снимке. Все разобраны и сопоставлены.</div></div>
+<h3>Зачем вообще получать исходники?</h3>
+<p>Разработчик хочет спросить привычного агента о своей конфигурации и проверить ответ, даже если завтра сменит модель. Поэтому <a href="../docs/vision.md">цель dao1c</a> — независимые инструменты и переносимые знания. Pi может быть первым клиентом. Данные конкретного заказчика при этом должны оставаться в его проекте.</p>
+<blockquote>Со склада списали три ноутбука. Как доказать, что расход прошёл именно по Основному?</blockquote>
+<p>В <a href="../docs/educational-trade.md">учебном сценарии</a> до расхода на Основном 10 ноутбуков, на Резервном 5. Ожидаем 7 и 5 штук. Но если списать не там, получим 10 и 2. Итог в обоих случаях — 12. Одного общего числа мало.</p>
+<p>Сначала по XML найдём документ и регистр. Затем по встроенному языку BSL проследим, откуда берутся склад и направление движения. Наконец, после проведения сверим записи и остатки по обоим складам. <strong>Это эталон будущего опыта.</strong> В A нет ни такого документа, ни регистра. Зато уже можно проверить, как получить исходные файлы и чему в них доверять.</p>
+</section>
+<section id="route">
+<div class="tag">02 / Как выбрали первый опыт</div>
+<h2>Сначала выяснить, что именно проверяем</h2>
+<p>В <a href="../docs/research/R02-mcp.md">аудите инструментов</a> и <a href="../docs/research/R02-pair.md">разборе двух анализаторов</a> мы читали исходники и тесты, не запускали серверы. Связь документа с регистром помогает найти место для чтения, но не показывает, выполнилась ли ветка расхода. <a href="../docs/research/R03-bsl.md">Разбор BSL Language Server</a> и <a href="../docs/research/R06-metadata.md">сравнение читателей XML</a> объяснили, почему к модулю нужно сохранять сведения об объекте-владельце.</p>
+<p>Когда мы <a href="../docs/research/R09a-cards.md">вручную сравнили два пути поиска</a> на восьми собственных карточках, указатель дал все три свидетельства для вопроса о расходе. Лексический поиск даже после перехода дал два: потерялось направление движения. Автор знал эталон. Это урок для проверки ответа, не оценка качества агента.</p>
+<h3>Как получить материал, которому знаем происхождение?</h3>
+<p>В <a href="../docs/research/R10-automation.md">R10</a> сопоставили навигацию руководства 8.5.1 и код готовых обёрток. У одной выгрузка по умолчанию инкрементальная, у другой при создании базы есть предварительная очистка файлов. Для исходного замера выбрали прямой вызов Конфигуратора, новую цель и два полных экспорта в разные пустые каталоги. Ничего устанавливать не потребовалось.</p>
+<aside><strong>Граница проверки.</strong> В изученном общем перечне клиентских ОС Arch не нашли. Результат ниже подтверждает работу конкретной установки, а не официальную поддержку Arch. Отдельный консольный инструмент <code>ibcmd</code> не испытывали.</aside>
+</section>
+<section id="lab">
+<div class="tag">03 / R10a · Arch Linux x86_64 · 1С 8.5.1.1529</div>
+<h2>Как отличить запуск от результата</h2>
+<p>Исполняемый файл <code>1cv8</code> не нашёлся через PATH, а pacman не определил пакет-владелец. В каталоге установки нашли и <code>1cv8</code>, и <code>1cv8c</code>. Строку версии сверили с окном «О программе». Обнаружили также каталог ветки 8.3.27.1508, но её не запускали. Разница между «нашли» и «проверили» определяет, что покажет будущий CLI.</p>
+<p>В <a href="../docs/research/R10a-lab.md">протоколе R10a</a> сохранены границы аргументов запусков. Вызовы шли последовательно через <code>subprocess</code> без командной оболочки. Для каждого пакетного процесса выделили отдельный журнал <code>/Out</code>.</p>
+<table><caption>По одному запуску на строку. Время жизни процесса, не норматив скорости</caption>
+<thead><tr><th scope="col">Действие</th><th scope="col">Секунды</th><th scope="col">Что проверили помимо кода 0</th></tr></thead>
+<tbody>
+<tr><th scope="row">Создание A</th><td>12,887</td><td>Журнал подтвердил цель. Файл <code>1Cv8.1CD</code> — 3 203 072 байта.</td></tr>
+<tr><th scope="row">Проверка</th><td>4,270</td><td>«Ошибок не обнаружено». Журнал — 43 байта.</td></tr>
+<tr><th scope="row">Экспорт A1</th><td>4,323</td><td>Три XML. Журнал — 3 байта, только метка UTF-8 (BOM).</td></tr>
+<tr><th scope="row">Экспорт A2</th><td>4,318</td><td>Три XML в другом каталоге. В журнале снова только BOM.</td></tr>
+</tbody></table>
+<p>Стандартные потоки вывода и ошибок были пусты. На пустой базе проверили сам запуск <code>/CheckConfig</code> с контекстами тонкого клиента и сервера. Для проверки качества диагностики ещё нужен модуль с известной ошибкой.</p>
+<h3>Почему нужен человек у окна</h3>
+<p>Первый Конфигуратор открылся на английском. Владелец отклонил запуск, но процесс вернул 0. При повторном запуске с <code>/Lru</code> и <code>/VLru_RU</code> владелец подтвердил русский интерфейс, версию, путь A и корень «Конфигурация». В режиме Предприятия подтвердил ту же базу и язык, дополнительных диалогов не было.</p>
+<p>У <a href="../AGENTS.md">правила локализации</a> есть важная оговорка. Язык интерфейса, локаль сеанса и настройки самой базы различны. В журнале создания указано <code>en_US</code>, а в XML язык по умолчанию — <code>Language.Русский</code>. Форматы чисел и дат отдельно не проверяли.</p>
+<aside><strong>Проверено:</strong> пакетные шаги не потребовали вмешательства. <strong>Не проверено:</strong> выполнение без дисплея. Из сеанса Pi был доступен X11.</aside>
+</section>
+<section id="xml">
+<div class="tag">04 / Результат сравнения</div>
+<h2>Изменили ли мы конфигурацию между выгрузками?</h2>
+<p>Мы не редактировали её. Однако два полных экспорта <code>Hierarchical</code> формата 2.21 не совпали побайтово. Вопрос, который можно проверить сейчас: какие именно данные отличаются?</p>
+<table><caption>Снимки A1 и A2 · относительные пути и размеры совпадают</caption>
+<thead><tr><th scope="col">Файл</th><th scope="col">Байт в каждом</th><th scope="col">Различия</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>ConfigDumpInfo.xml</code></th><td>316</td><td>Нет. Элемент <code>ConfigVersions</code> пуст.</td></tr>
+<tr><th scope="row"><code>Configuration.xml</code></th><td>11 063</td><td>UUID конфигурации и семь значений <code>xr:ObjectId</code>.</td></tr>
+<tr><th scope="row"><code>Languages/Русский.xml</code></th><td>1 306</td><td>UUID языка. Код <code>ru</code> прежний.</td></tr>
+</tbody></table>
+<p>Сравнили SHA-256 и сами байты, разобрали XML через ElementTree. Когда в памяти заменили UUID одинаковым маркером, файлы попарно совпали. Значит, для этой пары все различия объясняются девятью значениями. Почему они сменились, опыт не показывает.</p>
+<aside class="warn"><strong>Не удалять UUID из индекса.</strong> Маскирование помогло локализовать различия, но может скрыть замену объекта. Повторим сравнение на явно сохранённой учебной конфигурации. До этого сохраняем исходные снимки раздельно.</aside>
+<p>В <a href="../docs/research/R04-dump.md">R04</a> в чужом тестовом дереве документ был на диске, но не в манифесте. Теперь есть свой пример: по пустому списку версий нельзя заключить, что нет файла языка. Для ответа «какие языки есть?» читаем ссылку в конфигурации и файл языка. Для ответа «что изменилось?» дополнительно нужны оба снимка.</p>
+</section>
+<section id="next">
+<div class="tag">05 / От опыта к программе</div>
+<h2>Первая команда ничего не запускает</h2>
+<p>Владелец выбрал кроссплатформенное приложение на Go и сначала CLI. В <a href="../docs/decisions.md">решении D07</a> уточнены прежние предложения P01–P02. Переносимость важна с самого начала, а опыт показал, что для первых операций достаточно штатного процесса 1С. Обязательного MCP-сервера не требуется. Сравнения языков по скорости мы не проводили.</p>
+<blockquote><code>dao1c platform list</code><br>Какие компоненты платформы нашлись на этой машине и на чём основан вывод?</blockquote>
+<p>Это задание следующей сессии, не инструкция к готовому продукту. Размещение Go-модуля в корне существующего репозитория согласовано. Начнём с проверки местного Go и структуры дерева. Публикацию изменений выполняет владелец.</p>
+<ol>
+<li><strong>Первый результат.</strong> CLI собирается, перечисляет кандидатов на Linux вне PATH, показывает обнаруженные файлы и источник сведений о версии. Никаких запусков 1С и чтения баз. Тесты охватывают пустой каталог, несколько версий и неполную установку.</li>
+<li><strong>Затем управление.</strong> Отдельно уточнить сведения о платформе, перенести создание и открытие базы, проверку и выгрузку. Для каждого действия определить собственный признак успеха. Загрузка в другую базу и обновление БД требуют нового разрешения.</li>
+<li><strong>Затем ответ по исходникам.</strong> В <a href="../docs/roadmap.md">снимке 0.1</a> планируются «Номенклатура» с Артикулом и «Склады» с Адресом. На вопрос «Есть ли Артикул у склада?» нужно отличить отсутствие реквизита от недоступности XML. Сопоставим чтение файлов с индексом и только потом перейдём к расходу по складам.</li>
+</ol>
+<p>Остальные <a href="../docs/research/README.md">исследования</a> продолжатся по мере необходимости. Номер R10a обозначает опыт, а не стадию разработки. Лицензия, хранилище индекса и необходимость семантического поиска остаются открытыми.</p>
+</section>
+</main>
+<footer>Срез 26.12.2026 · HEAD <code>4ed006d</code>, тот же, что у выпуска 001. Учтены незакоммиченные материалы рабочего дерева, включая оба выпуска, R10, R10a и уточнения решений. Сам коммит не содержит всего среза. Ссылки ведут в текущую локальную копию.<br><a href="001-before-r10.html">Веха 001</a> · <a href="../docs/current-state.md">Текущее состояние</a> · <a href="../README.md">Карта проекта</a> · <a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
