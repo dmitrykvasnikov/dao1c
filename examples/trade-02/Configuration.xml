@@ -1,0 +1,10 @@
+<MetaDataObject>
+  <Configuration>
+    <Properties><DefaultLanguage>Language.Русский</DefaultLanguage></Properties>
+    <ChildObjects>
+      <Catalog>Склады</Catalog>
+      <Catalog>Номенклатура</Catalog>
+      <Document>ПоступлениеТоваров</Document>
+    </ChildObjects>
+  </Configuration>
+</MetaDataObject>

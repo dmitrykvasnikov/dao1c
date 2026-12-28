@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.21">
+	<Document uuid="0b1f331b-0c98-4e86-86cc-ac693f7a9c53">
+		<InternalInfo>
+			<xr:GeneratedType name="DocumentObject.РасходТоваров" category="Object">
+				<xr:TypeId>ae0b60fd-d113-4b9a-b5e8-04cfac78b489</xr:TypeId>
+				<xr:ValueId>bd15349c-09af-4530-b5b9-80156fb59ea3</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentRef.РасходТоваров" category="Ref">
+				<xr:TypeId>d82e3ed6-bcaf-4c20-b1d8-fbc7b6ad2d73</xr:TypeId>
+				<xr:ValueId>5e9879ff-5422-47bb-8fbe-5628a7483d73</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentSelection.РасходТоваров" category="Selection">
+				<xr:TypeId>74211244-a16c-4327-b88b-78bdd49a72b4</xr:TypeId>
+				<xr:ValueId>268cdc62-8a60-4252-8d4d-6762970882be</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentList.РасходТоваров" category="List">
+				<xr:TypeId>fe56b1e5-74a0-4625-bbc3-6d973bb70669</xr:TypeId>
+				<xr:ValueId>feb9a31c-af0a-46c8-bc93-5110cb477e85</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentManager.РасходТоваров" category="Manager">
+				<xr:TypeId>f92d470b-d1d2-484c-9dc2-b5d1588d6282</xr:TypeId>
+				<xr:ValueId>47290348-0b2a-43a0-bcd4-48ced6e3facf</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<ObjectBelonging>Adopted</ObjectBelonging>
+			<Name>РасходТоваров</Name>
+			<Comment/>
+			<ExtendedConfigurationObject>90bbb453-b5d6-44b1-b4cf-5a65a1de795f</ExtendedConfigurationObject>
+			<DefaultObjectForm>Document.РасходТоваров.Form.КР_Карточка</DefaultObjectForm>
+			<RegisterRecords/>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="21b7c685-408c-4d09-9140-ed6012a144c7">
+				<InternalInfo/>
+				<Properties>
+					<ObjectBelonging>Adopted</ObjectBelonging>
+					<Name>Склад</Name>
+					<Comment/>
+					<ExtendedConfigurationObject>155ed03b-b407-4ee1-9693-946e7b09638c</ExtendedConfigurationObject>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Склады</v8:Type>
+					</Type>
+				</Properties>
+			</Attribute>
+			<Form>КР_Карточка</Form>
+			<TabularSection uuid="21e5ba4f-a844-4c6f-a1e0-3026f18858d2">
+				<InternalInfo>
+					<xr:GeneratedType name="DocumentTabularSection.РасходТоваров.Товары" category="TabularSection">
+						<xr:TypeId>503f47ee-a50a-4c3e-ac19-84b44f97568e</xr:TypeId>
+						<xr:ValueId>58d6509c-41e4-4434-a75d-a1b6bb3b117b</xr:ValueId>
+					</xr:GeneratedType>
+					<xr:GeneratedType name="DocumentTabularSectionRow.РасходТоваров.Товары" category="TabularSectionRow">
+						<xr:TypeId>e2c4babb-b5eb-459a-aa83-d7f048595e12</xr:TypeId>
+						<xr:ValueId>7dacf3ec-0e17-4031-a90b-62ec0d323f58</xr:ValueId>
+					</xr:GeneratedType>
+				</InternalInfo>
+				<Properties>
+					<ObjectBelonging>Adopted</ObjectBelonging>
+					<Name>Товары</Name>
+					<Comment/>
+					<ExtendedConfigurationObject>553b146d-3b82-42ea-8c65-50f2dfafcdc4</ExtendedConfigurationObject>
+				</Properties>
+				<ChildObjects>
+					<Attribute uuid="655cd836-710e-4b2f-acfe-314213094392">
+						<InternalInfo/>
+						<Properties>
+							<ObjectBelonging>Adopted</ObjectBelonging>
+							<Name>Номенклатура</Name>
+							<Comment/>
+							<ExtendedConfigurationObject>270be012-182f-44c0-acdf-0aa684d5ed5e</ExtendedConfigurationObject>
+							<Type>
+								<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+							</Type>
+						</Properties>
+					</Attribute>
+					<Attribute uuid="71874113-e976-4981-985f-0b27a6a7be85">
+						<InternalInfo/>
+						<Properties>
+							<ObjectBelonging>Adopted</ObjectBelonging>
+							<Name>Количество</Name>
+							<Comment/>
+							<ExtendedConfigurationObject>9912600e-ec39-4c46-a594-f46b04c4864b</ExtendedConfigurationObject>
+							<Type>
+								<v8:Type>xs:decimal</v8:Type>
+								<v8:NumberQualifiers>
+									<v8:Digits>15</v8:Digits>
+									<v8:FractionDigits>3</v8:FractionDigits>
+									<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+								</v8:NumberQualifiers>
+							</Type>
+						</Properties>
+					</Attribute>
+				</ChildObjects>
+			</TabularSection>
+		</ChildObjects>
+	</Document>
+</MetaDataObject>

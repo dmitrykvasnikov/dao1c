@@ -20,4 +20,17 @@
 # Базы, журналы и выгрузки держать вне репозитория.
 *.1[cC][dD]
 *.[dD][tT]
+*.[eE][pP][fF]
 1Cv8Log/
+
+# Локальные списки регистрации 1С
+ibases.v8i
+
+# Локальный кеш автономного опыта
+/docs/research/fuzzy/__pycache__/
+/docs/research/cards/variants/__pycache__/
+/docs/research/cards/fallback/__pycache__/
+/docs/research/cards/intent/__pycache__/
+
+# Бинарные расширения конфигурации 1С
+*.[cC][fF][eE]

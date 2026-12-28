@@ -1,0 +1,31 @@
+<MetaDataObject xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Document uuid="00000000-0000-4000-8000-000000000003">
+    <Properties><Name>ПоступлениеТоваров</Name></Properties>
+    <ChildObjects>
+      <Attribute uuid="00000000-0000-4000-8000-000000000004">
+        <Properties>
+          <Name>Склад</Name>
+          <Type><Type>cfg:CatalogRef.Склады</Type></Type>
+        </Properties>
+      </Attribute>
+      <TabularSection uuid="00000000-0000-4000-8000-000000000005">
+        <Properties><Name>Товары</Name></Properties>
+        <ChildObjects>
+          <Attribute uuid="00000000-0000-4000-8000-000000000006">
+            <Properties>
+              <Name>Номенклатура</Name>
+              <Type><Type>cfg:CatalogRef.Номенклатура</Type></Type>
+            </Properties>
+          </Attribute>
+          <Attribute uuid="00000000-0000-4000-8000-000000000007">
+            <Properties>
+              <Name>Количество</Name>
+              <Type><Type>xs:decimal</Type></Type>
+            </Properties>
+          </Attribute>
+        </ChildObjects>
+      </TabularSection>
+    </ChildObjects>
+  </Document>
+</MetaDataObject>

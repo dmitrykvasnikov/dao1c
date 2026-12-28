@@ -1,0 +1,12 @@
+<MetaDataObject>
+  <Configuration>
+    <Properties>
+      <ObjectBelonging>Adopted</ObjectBelonging>
+      <Name>ПроверкаРасхода</Name>
+      <ConfigurationExtensionPurpose>Customization</ConfigurationExtensionPurpose>
+      <NamePrefix>Контроль_</NamePrefix>
+      <DefaultLanguage>Language.Русский</DefaultLanguage>
+    </Properties>
+    <ChildObjects><Document>РасходТоваров</Document></ChildObjects>
+  </Configuration>
+</MetaDataObject>

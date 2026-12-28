@@ -1,0 +1,33 @@
+split	class	query	gold
+dev	name	расходтоваров	D04
+dev	label	Выдача со склада	D04
+dev	initials	РТУ	D01
+dev	prefix	РеалТовУсл	D01
+dev	subsequence	РсхТвр	D04
+dev	deletion	РасходТоварв	D04
+dev	transpose	Склдаы	C02
+dev	words	склада пополнение	D05
+dev	missing	Реализация услуг	D01
+dev	ambiguous	Выдача	D04,D06
+dev	absent	ПечатьЭтикеток	-
+dev	semantic	уменьшение остатка	D04
+test	name	ПроверитьСклад	F03
+test	name	Товары	C04
+test	label	Учёт цен	M02
+test	initials	УЦН	D09
+test	initials	ТНС	R01
+test	prefix	ПолОстТовНаСкл	F01
+test	prefix	ЗакПост	D11
+test	subsequence	Нмнклтр	C01
+test	deletion	ЗаказПокуптеля	D10
+test	transpose	РезервыТовраов	R02
+test	insertion	ПроверитьСклаады	F04
+test	substitution	ДвиженияТоварав	M03
+test	words	номенклатуры цены	R03
+test	missing	ПолучитьЦены	F05
+test	ambiguous	Заказ	D10,D11
+test	ambiguous	ПроверитьСкл	F03,F04
+test	absent	ЗарплатаСотрудников	-
+test	absent	ПроверитьКассу	-
+test	absent	ЯЯЯ	-
+test	semantic	прайс-лист	R03

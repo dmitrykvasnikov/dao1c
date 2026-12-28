@@ -1,0 +1,10 @@
+<MetaDataObject>
+  <Configuration>
+    <Properties><DefaultLanguage>Language.Русский</DefaultLanguage></Properties>
+    <ChildObjects>
+      <CommonModule>ДвиженияТоваров</CommonModule>
+      <Document>РасходТоваров</Document>
+      <EventSubscription>ПроверкаСклада</EventSubscription>
+    </ChildObjects>
+  </Configuration>
+</MetaDataObject>

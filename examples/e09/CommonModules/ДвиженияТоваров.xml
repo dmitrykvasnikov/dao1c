@@ -1,0 +1,14 @@
+<MetaDataObject>
+  <CommonModule uuid="aaaaaaaa-1111-2222-3333-444444444444">
+    <Properties>
+      <Name>ДвиженияТоваров</Name>
+      <Server>true</Server>
+      <Global>false</Global>
+      <ServerCall>false</ServerCall>
+      <Privileged>false</Privileged>
+      <ClientManagedApplication>false</ClientManagedApplication>
+      <ClientOrdinaryApplication>false</ClientOrdinaryApplication>
+      <ExternalConnection>false</ExternalConnection>
+    </Properties>
+  </CommonModule>
+</MetaDataObject>

@@ -1,0 +1,170 @@
+A	расходтоваров	D04	D04:name:exact-name
+A	Выдача со склада	D04	D04:ru:exact-ru
+A	РТУ	D01	-
+A	РеалТовУсл	D01	-
+A	РсхТвр	D04	-
+A	РасходТоварв	D04	-
+A	Склдаы	C02	-
+A	склада пополнение	D05	-
+A	Реализация услуг	D01	-
+A	Выдача	D04,D06	D04:ru:substring= D06:name:substring=
+A	ПечатьЭтикеток	-	-
+A	уменьшение остатка	D04	-
+A Top1/3/5: 2/9 2/9 2/9 ambiguous@5: 2/2 false: 0/1
+B	расходтоваров	D04	D04:name:exact-name
+B	Выдача со склада	D04	D04:ru:exact-ru
+B	РТУ	D01	D01:name:initials
+B	РеалТовУсл	D01	D01:name:prefixes
+B	РсхТвр	D04	-
+B	РасходТоварв	D04	-
+B	Склдаы	C02	-
+B	склада пополнение	D05	D05:ru:words
+B	Реализация услуг	D01	D01:name:words= D02:name:words=
+B	Выдача	D04,D06	D04:ru:substring= D06:name:substring=
+B	ПечатьЭтикеток	-	-
+B	уменьшение остатка	D04	-
+B Top1/3/5: 6/9 6/9 6/9 ambiguous@5: 2/2 false: 0/1
+C	расходтоваров	D04	D04:name:exact-name
+C	Выдача со склада	D04	D04:ru:exact-ru
+C	РТУ	D01	D01:name:initials
+C	РеалТовУсл	D01	D01:name:prefixes D02:name:subsequence
+C	РсхТвр	D04	D04:name:subsequence
+C	РасходТоварв	D04	D04:name:subsequence
+C	Склдаы	C02	-
+C	склада пополнение	D05	D05:ru:words
+C	Реализация услуг	D01	D01:name:words= D02:name:words=
+C	Выдача	D04,D06	D04:ru:substring= D06:name:substring=
+C	ПечатьЭтикеток	-	-
+C	уменьшение остатка	D04	-
+C Top1/3/5: 8/9 8/9 8/9 ambiguous@5: 2/2 false: 0/1
+D	расходтоваров	D04	D04:name:exact-name
+D	Выдача со склада	D04	D04:ru:exact-ru
+D	РТУ	D01	D01:name:initials
+D	РеалТовУсл	D01	D01:name:prefixes
+D	РсхТвр	D04	-
+D	РасходТоварв	D04	D04:name:osa1
+D	Склдаы	C02	C02:name:osa1
+D	склада пополнение	D05	D05:ru:words
+D	Реализация услуг	D01	D01:name:words= D02:name:words=
+D	Выдача	D04,D06	D04:ru:substring= D06:name:substring=
+D	ПечатьЭтикеток	-	-
+D	уменьшение остатка	D04	-
+D Top1/3/5: 8/9 8/9 8/9 ambiguous@5: 2/2 false: 0/1
+E	расходтоваров	D04	D04:name:exact-name
+E	Выдача со склада	D04	D04:ru:exact-ru
+E	РТУ	D01	D01:name:initials
+E	РеалТовУсл	D01	D01:name:prefixes D02:name:subsequence
+E	РсхТвр	D04	D04:name:subsequence
+E	РасходТоварв	D04	D04:name:osa1
+E	Склдаы	C02	C02:name:osa1
+E	склада пополнение	D05	D05:ru:words
+E	Реализация услуг	D01	D01:name:words= D02:name:words=
+E	Выдача	D04,D06	D04:ru:substring= D06:name:substring=
+E	ПечатьЭтикеток	-	-
+E	уменьшение остатка	D04	-
+E Top1/3/5: 9/9 9/9 9/9 ambiguous@5: 2/2 false: 0/1
+A	ПроверитьСклад	F03	F03:name:exact-name F04:name:substring
+A	Товары	C04	C04:name:exact-name R01:name:substring
+A	Учёт цен	M02	M02:ru:exact-ru
+A	УЦН	D09	-
+A	ТНС	R01	-
+A	ПолОстТовНаСкл	F01	-
+A	ЗакПост	D11	-
+A	Нмнклтр	C01	-
+A	ЗаказПокуптеля	D10	-
+A	РезервыТовраов	R02	-
+A	ПроверитьСклаады	F04	-
+A	ДвиженияТоварав	M03	-
+A	номенклатуры цены	R03	-
+A	ПолучитьЦены	F05	F05:name:substring
+A	Заказ	D10,D11	D10:name:substring= D11:name:substring=
+A	ПроверитьСкл	F03,F04	F03:name:substring= F04:name:substring=
+A	ЗарплатаСотрудников	-	-
+A	ПроверитьКассу	-	-
+A	ЯЯЯ	-	-
+A	прайс-лист	R03	-
+A Top1/3/5: 4/14 4/14 4/14 ambiguous@5: 4/4 false: 0/3
+B	ПроверитьСклад	F03	F03:name:exact-name F04:name:substring
+B	Товары	C04	C04:name:exact-name R01:name:substring
+B	Учёт цен	M02	M02:ru:exact-ru
+B	УЦН	D09	D09:name:initials
+B	ТНС	R01	R01:name:initials
+B	ПолОстТовНаСкл	F01	F01:name:prefixes
+B	ЗакПост	D11	D11:name:prefixes
+B	Нмнклтр	C01	-
+B	ЗаказПокуптеля	D10	-
+B	РезервыТовраов	R02	-
+B	ПроверитьСклаады	F04	-
+B	ДвиженияТоварав	M03	-
+B	номенклатуры цены	R03	F05:name:words= R03:name:words=
+B	ПолучитьЦены	F05	F05:name:substring
+B	Заказ	D10,D11	D10:name:substring= D11:name:substring=
+B	ПроверитьСкл	F03,F04	F03:name:substring= F04:name:substring=
+B	ЗарплатаСотрудников	-	-
+B	ПроверитьКассу	-	-
+B	ЯЯЯ	-	-
+B	прайс-лист	R03	-
+B Top1/3/5: 8/14 9/14 9/14 ambiguous@5: 4/4 false: 0/3
+C	ПроверитьСклад	F03	F03:name:exact-name F04:name:substring
+C	Товары	C04	C04:name:exact-name R01:name:substring
+C	Учёт цен	M02	M02:ru:exact-ru
+C	УЦН	D09	D09:name:initials
+C	ТНС	R01	R01:name:initials
+C	ПолОстТовНаСкл	F01	F01:name:prefixes
+C	ЗакПост	D11	D11:name:prefixes
+C	Нмнклтр	C01	C01:name:subsequence= R03:name:subsequence=
+C	ЗаказПокуптеля	D10	D10:name:subsequence
+C	РезервыТовраов	R02	-
+C	ПроверитьСклаады	F04	-
+C	ДвиженияТоварав	M03	-
+C	номенклатуры цены	R03	F05:name:words= R03:name:words=
+C	ПолучитьЦены	F05	F05:name:substring
+C	Заказ	D10,D11	D10:name:substring= D11:name:substring=
+C	ПроверитьСкл	F03,F04	F03:name:substring= F04:name:substring=
+C	ЗарплатаСотрудников	-	-
+C	ПроверитьКассу	-	-
+C	ЯЯЯ	-	-
+C	прайс-лист	R03	-
+C Top1/3/5: 10/14 11/14 11/14 ambiguous@5: 4/4 false: 0/3
+D	ПроверитьСклад	F03	F03:name:exact-name F04:name:substring
+D	Товары	C04	C04:name:exact-name R01:name:substring
+D	Учёт цен	M02	M02:ru:exact-ru
+D	УЦН	D09	D09:name:initials
+D	ТНС	R01	R01:name:initials
+D	ПолОстТовНаСкл	F01	F01:name:prefixes
+D	ЗакПост	D11	D11:name:prefixes
+D	Нмнклтр	C01	-
+D	ЗаказПокуптеля	D10	D10:name:osa1
+D	РезервыТовраов	R02	R02:name:osa1
+D	ПроверитьСклаады	F04	F04:name:osa1
+D	ДвиженияТоварав	M03	M03:name:osa1
+D	номенклатуры цены	R03	F05:name:words= R03:name:words=
+D	ПолучитьЦены	F05	F05:name:substring
+D	Заказ	D10,D11	D10:name:substring= D11:name:substring=
+D	ПроверитьСкл	F03,F04	F03:name:substring= F04:name:substring=
+D	ЗарплатаСотрудников	-	-
+D	ПроверитьКассу	-	-
+D	ЯЯЯ	-	-
+D	прайс-лист	R03	-
+D Top1/3/5: 12/14 13/14 13/14 ambiguous@5: 4/4 false: 0/3
+E	ПроверитьСклад	F03	F03:name:exact-name F04:name:substring
+E	Товары	C04	C04:name:exact-name R01:name:substring
+E	Учёт цен	M02	M02:ru:exact-ru
+E	УЦН	D09	D09:name:initials
+E	ТНС	R01	R01:name:initials
+E	ПолОстТовНаСкл	F01	F01:name:prefixes
+E	ЗакПост	D11	D11:name:prefixes
+E	Нмнклтр	C01	C01:name:subsequence= R03:name:subsequence=
+E	ЗаказПокуптеля	D10	D10:name:osa1
+E	РезервыТовраов	R02	R02:name:osa1
+E	ПроверитьСклаады	F04	F04:name:osa1
+E	ДвиженияТоварав	M03	M03:name:osa1
+E	номенклатуры цены	R03	F05:name:words= R03:name:words=
+E	ПолучитьЦены	F05	F05:name:substring
+E	Заказ	D10,D11	D10:name:substring= D11:name:substring=
+E	ПроверитьСкл	F03,F04	F03:name:substring= F04:name:substring=
+E	ЗарплатаСотрудников	-	-
+E	ПроверитьКассу	-	-
+E	ЯЯЯ	-	-
+E	прайс-лист	R03	-
+E Top1/3/5: 13/14 14/14 14/14 ambiguous@5: 4/4 false: 0/3

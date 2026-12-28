@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.21">
+	<ConfigVersions>
+		<Metadata name="Catalog.Номенклатура" id="9a949347-c0e2-4124-947d-605303bc1158" configVersion="e3d910e490e54aedeaabb9b32d4e5e7da83328ba"/>
+		<Metadata name="Catalog.Склады" id="6f6c866b-01b9-49d2-930e-16c145a5027c" configVersion="09f4fc9926100873d7ab39d62553aeb4d65b2f29"/>
+		<Metadata name="Configuration.КонтрольРасхода" id="b39cfd4b-8abe-4d78-8520-10116895cea8" configVersion="feab6c25429313543452271167040701bb768416"/>
+		<Metadata name="Document.РасходТоваров" id="0b1f331b-0c98-4e86-86cc-ac693f7a9c53" configVersion="f3890bc4654d324366c29e32255dba4b6ea18b99">
+			<Metadata name="Document.РасходТоваров.Attribute.Склад" id="21b7c685-408c-4d09-9140-ed6012a144c7"/>
+			<Metadata name="Document.РасходТоваров.TabularSection.Товары" id="21e5ba4f-a844-4c6f-a1e0-3026f18858d2"/>
+			<Metadata name="Document.РасходТоваров.TabularSection.Товары.Attribute.Номенклатура" id="655cd836-710e-4b2f-acfe-314213094392"/>
+			<Metadata name="Document.РасходТоваров.TabularSection.Товары.Attribute.Количество" id="71874113-e976-4981-985f-0b27a6a7be85"/>
+		</Metadata>
+		<Metadata name="Document.РасходТоваров.Form.КР_Карточка" id="e2164371-3920-4108-8260-d2cc2842cc58" configVersion="902e048733e878562402af5f435cc81bb96bb450"/>
+		<Metadata name="Document.РасходТоваров.Form.КР_Карточка.Form" id="e2164371-3920-4108-8260-d2cc2842cc58.0" configVersion="e01b0a840aa5fe3d04c4b5b6a17eaffc33e594e3"/>
+		<Metadata name="Language.Русский" id="bf4302b2-4223-453b-a14a-79023047a452" configVersion="ee1886e24f4a0c18a0cae83488fc126d50db9b7a"/>
+	</ConfigVersions>
+</ConfigDumpInfo>

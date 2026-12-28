@@ -1,0 +1,21 @@
+project	query	add	expected	words	both	refined
+A	чек	касс	A2,G2	G2	A2,G2,G3	A2,G2
+A	чек	банк	G3	G2	A2,G2,G3	G3
+A	чек	печать	G2	G2	A2,G2,G3	G2
+A	чек	возврат	A2	G2	A2,G2,G3	A2
+A	все	строки	G4	G4	G4,G5	G4
+A	все	печать	G5	G4	G4,G5	-
+A	сбор	платежей	-	-	G6	-
+A	сбор	комплекта	G6	-	G6	G6
+B	чек	касс	B2,G2	G2	B2,G2,G3	B2,G2
+B	чек	банк	G3	G2	B2,G2,G3	G3
+B	чек	печать	G2	G2	B2,G2,G3	G2
+B	чек	возврат	B2	G2	B2,G2,G3	B2
+B	все	строки	G4	G4	G4,G5	G4
+B	все	печать	G5	G4	G4,G5	-
+B	сбор	платежей	-	-	G6	-
+B	сбор	комплекта	G6	-	G6	G6
+words exact 6 TP 6 FP 6 FN 10
+both exact 2 TP 16 FP 20 FN 0
+refined exact 14 TP 14 FP 0 FN 2
+refined vs both fixed 12 broken 0 lost TP 2 removed FP 20

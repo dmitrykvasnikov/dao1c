@@ -1,0 +1,12 @@
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses"
+                xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config"
+                xmlns:v8="http://v8.1c.ru/8.1/data/core">
+  <EventSubscription uuid="bb100000-1111-2222-3333-444444444444">
+    <Properties>
+      <Name>ПроверкаСклада</Name>
+      <Source><v8:TypeSet>cfg:DocumentObject</v8:TypeSet></Source>
+      <Event>BeforeWrite</Event>
+      <Handler>CommonModule.ДвиженияТоваров.ПроверитьСклад</Handler>
+    </Properties>
+  </EventSubscription>
+</MetaDataObject>
